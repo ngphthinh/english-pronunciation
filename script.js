@@ -92,7 +92,7 @@ const T = [
       ],
       [
         "What sorts of game are popular in your country?",
-        "Mobile games and online games are very popular in Vietnam.",
+        "In Vietnam, football and mobile games are very popular. Many young people enjoy playing Lien Quan",
       ],
       [
         "Do you think that video games are bad for you?",
