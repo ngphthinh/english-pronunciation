@@ -109,19 +109,19 @@ const T = [
     q: [
       [
         "If you could live in another country, where would you move to?",
-        "I would like to live in Japan because it is beautiful and safe.",
+        "I would move to Spain because it is beautiful and I really like FC Barcelona.",
       ],
       [
         "If you won a lot of money, would you stop working or studying?",
-        "No, I wouldn't. I would continue studying because education is important.",
+        "I would continue studying because education is very important for my future and career.",
       ],
       [
         "What is your favorite animal?",
-        "My favorite animal is the dog because it is friendly and cute.",
+        "My favorite animal is the dog because it is cute, friendly, and very loyal. I also like playing with dogs.",
       ],
       [
         "Have you ever visited a zoo?",
-        "Yes, I have. I visited a zoo with my family. It was fun.",
+        "No, I have never visited a zoo, but I would love to go there someday.",
       ],
     ],
   },
