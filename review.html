@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4fb">
+  <title>Ôn luyện theo chủ đề</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="index.html">← Trang luyện nói</a>
+    <header class="hero">
+      <p class="eyebrow">HỌC THEO CÁCH CỦA BẠN</p>
+      <h1>Ôn luyện theo chủ đề</h1>
+      <p>Chọn chủ đề, rồi luyện nhớ câu hỏi và câu trả lời theo nhịp độ của bạn.</p>
+    </header>
+
+    <section class="panel picker" aria-labelledby="topic-title">
+      <div class="section-head"><div><p class="eyebrow">BƯỚC 1</p><h2 id="topic-title">Chọn chủ đề</h2></div><button class="text-button" id="selectAll" type="button">Chọn tất cả</button></div>
+      <div id="topics" class="topics"></div>
+      <div class="custom-topic">
+        <label for="customName">Tạo chủ đề và câu hỏi của bạn</label>
+        <div class="custom-fields">
+          <input id="customName" maxlength="50" placeholder="Tên chủ đề, ví dụ: Food – Đồ ăn">
+          <input id="customQuestion" maxlength="180" placeholder="Câu hỏi (tiếng Anh)">
+          <textarea id="customAnswer" maxlength="500" rows="2" placeholder="Câu trả lời gợi ý"></textarea>
+        </div>
+        <div class="inline-form"><button id="addTopic" class="secondary" type="button">＋ Thêm câu hỏi</button></div>
+      </div>
+    </section>
+
+    <section class="panel setup" aria-labelledby="mode-title">
+      <div class="section-head"><div><p class="eyebrow">BƯỚC 2</p><h2 id="mode-title">Chọn cách ôn</h2></div><span id="questionCount" class="count"></span></div>
+      <div class="mode-grid">
+        <label class="mode selected"><input type="radio" name="mode" value="cards" checked><span class="mode-icon">▤</span><span><b>Thẻ ghi nhớ</b><small>Tự nhớ câu trả lời trước khi lật thẻ</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="quiz"><span class="mode-icon">✓</span><span><b>Trắc nghiệm</b><small>Chọn câu trả lời phù hợp nhất</small></span></label>
+      </div>
+      <button id="start" class="start" type="button">Bắt đầu ôn tập <span>→</span></button>
+    </section>
+
+    <details class="panel voice-settings">
+      <summary>Cài đặt giọng đọc</summary>
+      <div class="voice-grid">
+        <label>Giọng đọc tiếng Anh<select id="voice"></select></label>
+        <label>Tốc độ<select id="rate"><option value="0.7">Chậm</option><option value="0.85" selected>Vừa</option><option value="1">Bình thường</option><option value="1.25">Nhanh</option><option value="1.5">Rất nhanh</option></select></label>
+      </div>
+    </details>
+
+    <section id="session" class="panel session" hidden aria-live="polite">
+      <div class="session-top"><button id="exit" class="text-button" type="button">← Đổi lựa chọn</button><div class="session-tools"><button id="toggleAllQuestions" class="text-button" type="button" aria-pressed="false">Ẩn tất cả câu hỏi</button><span id="progress"></span></div></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p id="sessionTopic" class="eyebrow"></p>
+      <div id="cardContent"></div>
+      <div id="speechFeedback" class="speech-feedback" aria-live="polite" hidden></div>
+      <div class="session-actions" id="sessionActions"></div>
+    </section>
+    <footer>Tiến độ được lưu trên thiết bị này.</footer>
+  </main>
+  <script src="review.js"></script>
+</body>
+</html>
