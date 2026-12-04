@@ -58,6 +58,60 @@
       padding: 18px 16px 130px
     }
 
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--card);
+      box-shadow: var(--shadow)
+    }
+
+    .site-nav a {
+      color: var(--mute);
+      font-weight: 650;
+      text-decoration: none
+    }
+
+    .site-nav .site-nav-brand {
+      color: var(--ink);
+      white-space: nowrap
+    }
+
+    .site-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px
+    }
+
+    .site-nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px
+    }
+
+    .site-nav-links a:hover,
+    .site-nav-links a.active {
+      color: var(--accent);
+      background: var(--accent2)
+    }
+
+    @media (max-width: 480px) {
+      .site-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px
+      }
+
+      .site-nav-links {
+        justify-content: flex-start
+      }
+    }
+
     /* ---------- Header ---------- */
     .hero {
       background: linear-gradient(135deg, var(--accent), #7c5cf0 60%, #b06af0);
