@@ -26,12 +26,18 @@ const FIXED = [
   {speaker:"B", name:"Conclusion", fixed:"So we have agreed on this. Now I will ", field:"conclusion", suffix:"."},
   {speaker:"B", name:"Ending", fixed:"That's all.", field:null, suffix:""}
 ];
+const TURNS = FIXED.reduce((turns,line)=>{
+  const current=turns[turns.length-1];
+  if(current&&current.speaker===line.speaker)current.lines.push(line);
+  else turns.push({speaker:line.speaker,lines:[line]});
+  return turns;
+},[]);
 const STORAGE_KEY = "meeting-discussion-progress-v1";
 const readStore = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) { return {}; } };
 let progress = readStore();
 progress.topics ||= {}; progress.favorites ||= []; progress.sessions ||= 0;
-let view = "home", activeId = null, selectedRole = "A", sampleVisible = false, activeCueKey = "", conversationToken = 0, conversationTimer = null, isPlayingConversation = false;
-let recorder = null, mediaStream = null, audioUrl = null, recognition = null, chunks = [], speechResolve = null, conversationResolve = null;
+let view = "home", activeId = null, selectedRole = "A", sampleVisible = false, activeCueKeys = [], conversationToken = 0, conversationTimer = null, isPlayingConversation = false;
+let recorder = null, mediaStream = null, audioUrl = null, recognition = null, chunks = [], speechResolve = null, conversationResolve = null, continueResolve = null, isWaitingForUser = false;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const topicById = id => TOPICS.find(t => t.id === id);
@@ -81,7 +87,7 @@ function renderProgress() {
     (done.length ? done.map(t=>{const s=topicStats(t.id);return `<div class="progress-row"><span>${esc(t.topic)}<br><small>${s.count} session${s.count===1?"":"s"}</small></span><span>${s.roles.length?"Student "+s.roles.join(" & Student "):"—"}<br><small>${s.lastDate||""}</small></span></div>`}).join("") : '<div class="empty-state">Your completed topics will appear here.</div>');
 }
 function startTopic(id, random=false) {
-  stopRecording(false); stopConversation(); activeId=id; selectedRole="A"; sampleVisible=false; activeCueKey="";
+  stopRecording(false); stopConversation(); activeId=id; selectedRole="A"; sampleVisible=false; activeCueKeys=[];
   $("practicePanel").hidden=false; $("workspace").classList.add("has-practice"); renderPractice();
   if(random) startConversation();
 }
@@ -99,6 +105,8 @@ function stopConversation() {
   conversationToken++; isPlayingConversation=false;
   if(conversationTimer){clearTimeout(conversationTimer);conversationTimer=null}
   if(conversationResolve){conversationResolve(false);conversationResolve=null}
+  if(continueResolve){continueResolve(false);continueResolve=null}
+  isWaitingForUser=false;
   if(speechResolve){speechResolve(false);speechResolve=null}
   if(window.speechSynthesis)window.speechSynthesis.cancel();
 }
@@ -133,17 +141,18 @@ function renderPractice() {
     ? [["suggestionA","Student A - first suggestion",topic.suggestionA],["positiveReason","Student A - reason to agree",topic.positiveReason]]
     : [["negativeReason","Student B - why the first idea may not work",topic.negativeReason],["suggestionB","Student B - alternative suggestion",topic.suggestionB],["conclusion","Student B - agreed action",topic.conclusion],["ending","Student B - closing","That's all"]];
   const promptFields=[...sharedPromptFields,...rolePromptFields];
-  const promptCards=promptFields.map(([key,label,value])=>`<article class="prompt-card ${activeCueKey===key?"cue-active":""}" data-cue="${key}"><span>${label}</span><p>${esc(value.charAt(0).toUpperCase()+value.slice(1))}${key==="topic"?"":"."}</p></article>`).join("");
+  const promptCards=promptFields.map(([key,label,value])=>`<article class="prompt-card ${activeCueKeys.includes(key)?"cue-active":""}" data-cue="${key}"><span>${label}</span><p>${esc(value.charAt(0).toUpperCase()+value.slice(1))}${key==="topic"?"":"."}</p></article>`).join("");
   const roleOptions=["A","B"].map(r=>`<button class="chip ${selectedRole===r?"selected":""}" data-role="${r}" ${isPlayingConversation?"disabled":""}>Student ${r}${st.roles.includes(r)?" practiced":""}</button>`).join("");
   const ownLines=selectedRole==="A"
     ? [plainAnswer(topic,FIXED[0]),plainAnswer(topic,FIXED[1]),plainAnswer(topic,FIXED[2]),plainAnswer(topic,FIXED[5])]
     : [plainAnswer(topic,FIXED[3]),plainAnswer(topic,FIXED[4]),plainAnswer(topic,FIXED[6]),plainAnswer(topic,FIXED[7])];
   const ownSamples=ownLines.map(line=>`<p>${esc(line)}</p>`).join("");
-  panel.innerHTML=`<div class="practice-head"><div><p class="eyebrow">MEETING DISCUSSION</p><h2>${esc(topic.topic)}</h2></div><button class="icon-button" id="closePractice" aria-label="Close practice">Close</button></div><div class="scenario"><strong>ROLE PRACTICE</strong><p>You are Student ${selectedRole}. Only your role's prompt cues are shown; the website reads Student ${selectedRole==="A"?"B":"A"}.</p></div><div class="practice-controls"><div class="control-row"><span class="control-label">YOUR ROLE</span>${roleOptions}</div></div><div class="prompt-heading"><div><p class="eyebrow">YOUR SPEAKING PROMPT</p><h3>Shared topic and Student ${selectedRole} cues</h3></div><span>Other role's cues are hidden</span></div><div class="prompt-grid">${promptCards}</div><div class="sample-bar"><strong>Your sample lines - Student ${selectedRole}</strong><button class="text-button" id="toggleSample" ${isPlayingConversation?"disabled":""}>${sampleVisible?"Hide Sample":"Show Sample"}</button></div><div class="sample-script" ${sampleVisible?"":"hidden"}>${ownSamples}</div><div class="conversation-controls"><button class="primary-button" id="startConversation" ${isPlayingConversation?"disabled":""}>${isPlayingConversation?"Conversation in progress...":"Start Conversation"}</button><button class="record-button" id="stopConversation" ${isPlayingConversation?"":"disabled"}>Stop Conversation</button></div><div class="recognition-text" id="recognitionText">Choose a role, then start the conversation. The website speaks the other role's lines.</div><div class="audio-tools"><button class="record-button" id="recordButton">Record Your Voice</button><button class="record-button" id="stopRecord" disabled>Stop Recording</button><button class="record-button" id="playRecording" ${audioUrl?"":"disabled"}>Play Recording</button></div>`;
+  panel.innerHTML=`<div class="practice-head"><div><p class="eyebrow">MEETING DISCUSSION</p><h2>${esc(topic.topic)}</h2></div><button class="icon-button" id="closePractice" aria-label="Close practice">Close</button></div><div class="scenario"><strong>ROLE PRACTICE</strong><p>You are Student ${selectedRole}. Only your role's prompt cues are shown; the website reads Student ${selectedRole==="A"?"B":"A"}.</p></div><div class="practice-controls"><div class="control-row"><span class="control-label">YOUR ROLE</span>${roleOptions}</div></div><div class="prompt-heading"><div><p class="eyebrow">YOUR SPEAKING PROMPT</p><h3>Shared topic and Student ${selectedRole} cues</h3></div><span>Other role's cues are hidden</span></div><div class="prompt-grid">${promptCards}</div><div class="sample-bar"><strong>Your sample lines - Student ${selectedRole}</strong><button class="text-button" id="toggleSample" ${isPlayingConversation?"disabled":""}>${sampleVisible?"Hide Sample":"Show Sample"}</button></div><div class="sample-script" ${sampleVisible?"":"hidden"}>${ownSamples}</div><div class="conversation-controls"><button class="primary-button" id="startConversation" ${isPlayingConversation?"disabled":""}>${isPlayingConversation?"Conversation in progress...":"Start Conversation"}</button><button class="record-button" id="continueConversation" ${isWaitingForUser?"":"disabled"}>Continue</button><button class="record-button" id="stopConversation" ${isPlayingConversation?"":"disabled"}>Stop Conversation</button></div><div class="recognition-text" id="recognitionText">Choose a role, then start the conversation. The website speaks the other role's lines.</div><div class="audio-tools"><button class="record-button" id="recordButton">Record Your Voice</button><button class="record-button" id="stopRecord" disabled>Stop Recording</button><button class="record-button" id="playRecording" ${audioUrl?"":"disabled"}>Play Recording</button></div>`;
   panel.querySelector("#closePractice").onclick=()=>{activeId=null;stopConversation();stopRecording(false);$("practicePanel").hidden=true;$("workspace").classList.remove("has-practice");renderTopics()};
-  panel.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{stopConversation();selectedRole=b.dataset.role;const roles=topicStats(activeId).roles;if(!roles.includes(selectedRole)){roles.push(selectedRole);save()}activeCueKey="";renderPractice()});
+  panel.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{stopConversation();selectedRole=b.dataset.role;const roles=topicStats(activeId).roles;if(!roles.includes(selectedRole)){roles.push(selectedRole);save()}activeCueKeys=[];renderPractice()});
   panel.querySelector("#toggleSample").onclick=()=>{sampleVisible=!sampleVisible;renderPractice()};
   panel.querySelector("#startConversation").onclick=startConversation;
+  panel.querySelector("#continueConversation").onclick=()=>{if(!continueResolve)return;panel.querySelector("#continueConversation").disabled=true;const resume=continueResolve;continueResolve=null;isWaitingForUser=false;resume(true)};
   panel.querySelector("#stopConversation").onclick=()=>{stopConversation();renderPractice();$("recognitionText").textContent="Conversation stopped."};
   panel.querySelector("#recordButton").onclick=startRecording;
   panel.querySelector("#stopRecord").onclick=()=>stopRecording(true);
@@ -155,22 +164,26 @@ async function startConversation() {
   const token=conversationToken,topic=topicById(activeId),st=topicStats(activeId);
   st.count++;st.lastDate=new Date().toLocaleDateString();st.roles=[...new Set([...st.roles,selectedRole])];progress.sessions++;progress.lastTopic=activeId;save();updateStats();renderPractice();
   const status=$("recognitionText");
-  for(let i=0;i<FIXED.length;i++){
+  for(const turn of TURNS){
     if(token!==conversationToken)return;
-    const line=FIXED[i];
-    if(line.speaker===selectedRole){
-      activeCueKey=line.field||"ending";
-      document.querySelectorAll(".prompt-card").forEach(card=>card.classList.toggle("cue-active",card.dataset.cue===activeCueKey));
-      status.textContent=`Your turn - Student ${selectedRole}. Use the highlighted prompt cue (${promptCue(line.field)}), then continue.`;
-      const keepGoing=await waitForSpeaker(4500,token);if(!keepGoing)return;
+    if(turn.speaker===selectedRole){
+      activeCueKeys=turn.lines.map(line=>line.field||"ending");
+      document.querySelectorAll(".prompt-card").forEach(card=>card.classList.toggle("cue-active",activeCueKeys.includes(card.dataset.cue)));
+      status.textContent=`Your turn - Student ${selectedRole}. Say your full turn, then press Continue.`;
+      isWaitingForUser=true;$("continueConversation").disabled=false;
+      const keepGoing=await new Promise(resolve=>{continueResolve=resolve});
+      isWaitingForUser=false;$("continueConversation").disabled=true;
+      if(!keepGoing||token!==conversationToken)return;
     } else {
-      activeCueKey="";document.querySelectorAll(".prompt-card").forEach(card=>card.classList.remove("cue-active"));
-      status.textContent=`Website speaking - Student ${line.speaker}.`;
-      const keepGoing=await speakLine(plainAnswer(topic,line),token);if(token!==conversationToken)return;
-      if(keepGoing){const pause=await waitForSpeaker(700,token);if(!pause)return}
+      activeCueKeys=[];document.querySelectorAll(".prompt-card").forEach(card=>card.classList.remove("cue-active"));
+      $("continueConversation").disabled=true;
+      status.textContent=`Website speaking - Student ${turn.speaker}.`;
+      const turnText=turn.lines.map(line=>plainAnswer(topic,line)).join(" ");
+      const keepGoing=await speakLine(turnText,token);if(token!==conversationToken)return;
+      if(keepGoing){const pause=await waitForSpeaker(500,token);if(!pause)return}
     }
   }
-  isPlayingConversation=false;activeCueKey="";
+  isPlayingConversation=false;activeCueKeys=[];
   const record=topicStats(activeId);record.completed=true;record.lastDate=new Date().toLocaleDateString();save();updateStats();renderProgress();renderPractice();
   $("recognitionText").textContent="Conversation complete. Your practice has been saved.";
 }
