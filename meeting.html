@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f6fb">
+  <title>Meeting Discussion · Speaking Practice</title>
+  <link rel="stylesheet" href="meeting.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="meeting.html"><span class="brand-mark">S</span><span>Speaking Practice<small>ENGLISH WORKSPACE</small></span></a>
+      <nav class="side-nav" aria-label="Meeting Discussion">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-view="topics"><span>▤</span> All Topics</button>
+        <button class="nav-item" data-view="progress"><span>◷</span> My Progress</button>
+        <button class="nav-item" data-view="favorites"><span>♡</span> Favorites</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="index.html">← Trang luyện nói</a><a href="review.html">✦ Ôn luyện theo chủ đề</a></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="crumb">Speaking Practice / Meeting Discussion</span><h1 id="pageTitle">Meeting Discussion</h1></div><button class="random-button" id="randomTopic">⤨ <span>Random Topic</span></button></header>
+      <section class="welcome" id="welcome"><div><p class="eyebrow">PART 2 · PROBLEMS &amp; SOLUTIONS</p><h2>Speak with confidence.</h2><p>Practice a meeting discussion, one clear step at a time.</p></div><div class="welcome-art" aria-hidden="true"><span>“</span><i></i><i></i><i></i></div></section>
+      <section class="stats" id="stats" aria-label="Learning statistics">
+        <article class="stat-card"><span>Total topics</span><strong id="totalStat">15</strong><small>meeting scenarios</small></article>
+        <article class="stat-card"><span>Completed</span><strong id="completedStat">0</strong><small>topics practiced</small></article>
+        <article class="stat-card"><span>Practice sessions</span><strong id="sessionsStat">0</strong><small>times you have spoken</small></article>
+        <article class="stat-card"><span>Your progress</span><strong id="percentStat">0%</strong><div class="mini-track"><i id="progressFill"></i></div></article>
+      </section>
+      <section class="workspace" id="workspace">
+        <div class="list-panel" id="listPanel">
+          <div class="section-title"><div><p class="eyebrow">BUILD YOUR FLUENCY</p><h2 id="listTitle">Choose a topic</h2></div><span id="topicCount" class="topic-count">15 topics</span></div>
+          <div class="list-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search a topic or problem…" aria-label="Search topics"></label><select id="filterSelect" aria-label="Filter topics"><option value="all">All Topics</option><option value="completed">Completed</option><option value="not-completed">Not Completed</option><option value="favorites">Favorites</option></select></div>
+          <div id="topicGrid" class="topic-grid"></div>
+          <div id="progressPanel" class="progress-panel" hidden></div>
+        </div>
+        <section class="practice-panel" id="practicePanel" hidden aria-live="polite"></section>
+      </section>
+      <footer class="app-footer">Your practice history is saved on this device.</footer>
+    </main>
+  </div>
+  <script src="meeting.js"></script>
+</body>
+</html>

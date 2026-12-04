@@ -7,3 +7,5 @@
 .question-wrap{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px}.question-wrap .question{flex:1;margin:0}.question-toggle{flex:none;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--accent);padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.question-toggle:hover{border-color:var(--accent)}.question-hidden{filter:blur(8px);user-select:none}
 .session-tools{display:flex;align-items:center;gap:8px}.session-tools .text-button{font-size:13px}.session-top{gap:8px}
 @media(max-width:540px){.question-wrap{flex-direction:column;align-items:stretch}.question-toggle{align-self:flex-start}}
+
+.meeting-back{margin-left:12px}

@@ -1,0 +1,348 @@
+# PROJECT: ENGLISH SPEAKING PRACTICE – MEETING DISCUSSION
+
+Hãy xây dựng website luyện nói tiếng Anh cho dạng bài:
+
+**Part 2: Discussion on problems and solutions in a meeting**
+
+## 1. Công nghệ
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Không sử dụng React, Vue hoặc framework.
+- Không cần Backend.
+- Sử dụng LocalStorage để lưu tiến độ.
+
+## 2. Nguyên tắc quan trọng nhất
+
+Website CHỈ DÙNG ĐỂ LUYỆN NÓI.
+
+Tất cả các đề bài phải tuân theo DUY NHẤT một khuôn hội thoại cố định dưới đây.
+
+Không tạo các dạng bài tập khác như:
+
+- Multiple Choice.
+- Fill in the blanks.
+- Arrange sentences.
+- Grammar quiz.
+- Vocabulary quiz.
+
+Mỗi chủ đề chỉ thay đổi nội dung Problem, Suggestion và Reason. Cấu trúc hội thoại luôn được giữ nguyên.
+
+## 3. Khuôn hội thoại cố định
+
+Đây là cấu trúc bắt buộc cho TẤT CẢ các chủ đề:
+
+**A – Opening**
+
+Hello, thank you for coming. Today we are going to discuss about [Topic].
+
+**A – Problem**
+
+The problem is that [Problem].
+
+**A – Suggestion**
+
+We could [Suggestion].
+
+Hoặc:
+
+How about [Suggestion with V-ing]?
+
+**B – Negative response**
+
+I think that won't work because [Reason for responding negatively to A's suggestion].
+
+**B – Suggestion**
+
+Why don't we [Suggestion]?
+
+**A – Positive response**
+
+That's a good idea. I guess [Reason for responding positively to B's suggestion].
+
+**B – Conclusion**
+
+So we have agreed on this. Now I will [Concluding idea].
+
+**B – Ending**
+
+That's all.
+
+Lưu ý:
+
+- Giữ nguyên các câu mở đầu và câu nối như trên.
+- Chỉ thay đổi nội dung nằm trong dấu [ ].
+- Đảm bảo ngữ pháp tiếng Anh chính xác.
+- Sau "We could" sử dụng động từ nguyên mẫu.
+- Sau "How about" sử dụng V-ing.
+- Sau "Why don't we" sử dụng động từ nguyên mẫu.
+- Phần nội dung điền vào phải phù hợp với tình huống của đề.
+
+## 4. Danh sách chủ đề
+
+Tạo tối thiểu 15 chủ đề Speaking khác nhau:
+
+1. Holiday Resort
+2. Restaurant
+3. Hotel
+4. University
+5. Shopping Mall
+6. Travel Agency
+7. Company
+8. Gym
+9. School
+10. Hospital
+11. Coffee Shop
+12. Tourist Destination
+13. Online Store
+14. Cinema
+15. Public Park
+
+Mỗi chủ đề phải có đầy đủ dữ liệu:
+
+```javascript
+{
+  id: 1,
+  topic: "Holiday Resort",
+  problem: "...",
+  suggestionA: "...",
+  negativeReason: "...",
+  suggestionB: "...",
+  positiveReason: "...",
+  conclusion: "..."
+}
+```
+
+Yêu cầu:
+
+- Tự xây dựng nội dung tiếng Anh phù hợp cho từng chủ đề.
+- Không để nội dung trống.
+- Không lặp lại cùng một giải pháp cho tất cả chủ đề.
+- Nội dung đơn giản, dễ nhớ, phù hợp với trình độ tiếng Anh giao tiếp của sinh viên.
+- Đảm bảo các ý liên kết logic với nhau.
+
+## 5. Giao diện chính
+
+Thiết kế giao diện hiện đại, đẹp, dễ sử dụng.
+
+### Header
+
+- Logo: Speaking Practice.
+- Tiêu đề: Meeting Discussion.
+- Hiển thị số chủ đề.
+- Hiển thị tiến độ luyện tập.
+
+### Sidebar
+
+- Home.
+- All Topics.
+- My Progress.
+- Favorites.
+
+### Main Content
+
+Hiển thị danh sách chủ đề dưới dạng Cards.
+
+Mỗi Card gồm:
+
+- Tên chủ đề.
+- Mô tả vấn đề.
+- Trạng thái đã luyện/chưa luyện.
+- Nút Start Speaking.
+
+Có chức năng tìm kiếm chủ đề.
+
+Có thể lọc:
+
+- All Topics.
+- Completed.
+- Not Completed.
+- Favorites.
+
+## 6. Màn hình luyện Speaking
+
+Đây là màn hình quan trọng nhất. Hãy thiết kế đẹp và tập trung vào việc luyện nói.
+
+Khi chọn một chủ đề, hiển thị:
+
+**Thông tin đề bài**
+
+- Topic.
+- Problem.
+- Role: Student A hoặc Student B.
+- Các nhiệm vụ cần thực hiện theo đề.
+
+Cho phép chọn vai:
+
+- Student A.
+- Student B.
+
+### Hiển thị hội thoại
+
+Trình bày theo từng bước, giống một kịch bản hội thoại.
+
+Ví dụ với Holiday Resort:
+
+\<STEP 1 – A>
+Hello, thank you for coming. Today we are going to discuss about the holiday resort.
+
+\<STEP 2 – A>
+The problem is that the resort is not getting enough bookings, especially during the off-season.
+
+\<STEP 3 – A>
+We could offer discounts for early bookings to get more guests.
+
+\<STEP 4 – B>
+I think that won't work because giving discounts might reduce overall profit if too many people pay less.
+
+\<STEP 5 – B>
+Why don't we introduce special packages with additional services like free spa treatments or meals to attract more guests?
+
+\<STEP 6 – A>
+That's a good idea. I guess special packages can make the resort more interesting without lowering prices too much.
+
+\<STEP 7 – B>
+So we have agreed on this. Now I will work with the marketing team to make and promote special packages for different types of guests.
+
+\<STEP 8 – B>
+That's all.
+
+Mỗi bước cần hiển thị:
+
+- Người nói A hoặc B.
+- Nội dung câu nói.
+- Phần câu cố định.
+- Phần nội dung cần tự nói.
+- Nút Show/Hide Sample Answer.
+
+## 7. Chức năng luyện nói
+
+Đây là chức năng cốt lõi.
+
+### Cách 1: Practice with Sample
+
+- Hiển thị toàn bộ kịch bản mẫu.
+- Cho phép ẩn nội dung trả lời để tự nói.
+- Nút Show Answer để xem lại.
+- Nút Next Step để chuyển từng câu.
+- Nút Previous Step để quay lại.
+
+### Cách 2: Practice Without Sample
+
+- Chỉ hiển thị cấu trúc cố định.
+- Ẩn phần nội dung mẫu.
+- Người học nhìn vào Problem và các gợi ý để tự nói thành câu hoàn chỉnh.
+- Có thể bấm Show Hint để xem từ khóa.
+- Có thể bấm Show Sample Answer để kiểm tra câu trả lời.
+
+### Cách 3: Full Conversation
+
+- Hiển thị toàn bộ hội thoại.
+- Ẩn tất cả nội dung mẫu.
+- Người học tự nói toàn bộ cuộc hội thoại theo đúng thứ tự.
+- Có nút Reveal Answer để xem lại kịch bản.
+
+### Chức năng ghi âm
+
+Sử dụng Web Speech API nếu trình duyệt hỗ trợ:
+
+- Record.
+- Stop Recording.
+- Play Recording.
+- Nghe lại phần mình vừa nói.
+
+Nếu có thể, sử dụng SpeechRecognition để nhận diện giọng nói tiếng Anh và hiển thị văn bản nhận diện được.
+
+Lưu ý: Nếu trình duyệt không hỗ trợ thì ẩn hoặc thông báo chức năng không khả dụng, không làm hỏng các chức năng khác.
+
+## 8. Chức năng luyện theo vai
+
+Khi chọn Student A:
+
+Hiển thị những phần người học cần nói:
+
+1. Opening.
+2. Problem.
+3. Suggestion.
+4. Positive response.
+
+Khi chọn Student B:
+
+Hiển thị những phần người học cần nói:
+
+1. Negative response.
+2. Suggestion.
+3. Conclusion.
+4. That's all.
+
+Các phần của người còn lại có thể hiển thị dưới dạng hội thoại tham khảo.
+
+## 9. Chế độ Random Topic
+
+Thêm nút Random Topic.
+
+Khi bấm:
+
+- Chọn ngẫu nhiên một chủ đề.
+- Hiển thị Problem và các gợi ý.
+- Người học không biết trước đáp án mẫu.
+- Bắt đầu luyện nói ngay.
+
+Không chọn lại chủ đề vừa luyện nếu vẫn còn chủ đề khác.
+
+## 10. Tiến độ học tập
+
+Sử dụng LocalStorage để lưu:
+
+- Chủ đề đã luyện.
+- Chủ đề yêu thích.
+- Số lần luyện tập.
+- Ngày luyện tập gần nhất.
+- Vai A/B đã luyện.
+
+Hiển thị thống kê:
+
+- Tổng số chủ đề.
+- Số chủ đề đã hoàn thành.
+- Số lần luyện nói.
+- Phần trăm tiến độ.
+
+## 11. Thiết kế UI/UX
+
+Phong cách:
+
+- Modern English Learning Platform.
+- Giao diện chuyên nghiệp, tối giản.
+- Màu chủ đạo xanh dương, trắng, xám nhạt.
+- Card bo góc.
+- Shadow nhẹ.
+- Typography rõ ràng.
+- Animation nhẹ nhàng.
+- Responsive Desktop, Tablet và Mobile.
+
+Đặc biệt:
+
+- Kịch bản hội thoại phải dễ đọc.
+- Phân biệt rõ Student A và Student B.
+- Phần câu cố định và phần nội dung thay đổi phải có cách trình bày khác nhau.
+- Có thể ẩn/hiện đáp án dễ dàng.
+- Có thanh tiến độ khi luyện từng bước.
+
+## 12. Yêu cầu cuối cùng
+
+Hãy triển khai website hoàn chỉnh bằng HTML, CSS và JavaScript.
+
+Ưu tiên tuyệt đối:
+
+1. Tất cả chủ đề sử dụng cùng một khuôn hội thoại.
+2. Nội dung tiếng Anh chính xác và dễ học.
+3. Luyện nói theo vai A/B.
+4. Ẩn/hiện đáp án mẫu.
+5. Luyện nói toàn bộ hội thoại.
+6. Ghi âm và nghe lại nếu trình duyệt hỗ trợ.
+7. Lưu tiến độ bằng LocalStorage.
+
+Không tự ý thêm những dạng bài tập khác ngoài luyện nói.
+
+Hãy tạo code hoàn chỉnh, chạy được ngay bằng trình duyệt và kiểm tra các chức năng trước khi hoàn thành.
