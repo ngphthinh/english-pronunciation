@@ -1,0 +1,8 @@
+TI : Hello .Can I help you ?
+T : Hi, I’m interested in visiting ___ .Do you know the closing/open time in the morning ?.
+TI : Sure , let me check . It closes at _.
+T : How much is the entrance fee?
+TI : The entrance fee is free  
+
+Dựa vào file image.png thêm các chỗ còn hiểu và hỏi đầy đủ thông tin
+Đồng thời tạo ra các chủ đề khác nhau để luyện tập Speaking. Trả lời theo khuôn ở trên
